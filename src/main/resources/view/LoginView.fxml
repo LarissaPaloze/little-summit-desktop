@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           styleClass="login-root" fx:controller="br.com.littlesummit.desktop.controller.LoginController">
+    <VBox styleClass="login-card" spacing="14" maxWidth="360" maxHeight="400" alignment="CENTER_LEFT">
+        <StackPane.margin><Insets top="40" right="40" bottom="40" left="40"/></StackPane.margin>
+        <Label text="Little Summit" styleClass="login-title"/>
+        <Label text="Controle de insumos e produção" styleClass="login-subtitle"/>
+        <Region prefHeight="10"/>
+        <Label text="USUÁRIO" styleClass="form-label"/>
+        <TextField fx:id="usernameField" promptText="admin"/>
+        <Label text="SENHA" styleClass="form-label"/>
+        <PasswordField fx:id="passwordField" promptText="••••••••" onAction="#onLogin"/>
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" visible="false" managed="false"/>
+        <Button fx:id="loginButton" text="Entrar" styleClass="primary-button"
+                maxWidth="Infinity" defaultButton="true" onAction="#onLogin"/>
+        <ProgressIndicator fx:id="progress" visible="false" managed="false" maxWidth="24" maxHeight="24"/>
+    </VBox>
+</StackPane>
