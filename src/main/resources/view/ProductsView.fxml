@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="page" fx:controller="br.com.littlesummit.desktop.controller.ProductsController">
+
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <Label text="Produtos e receitas" styleClass="page-title"/>
+        <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colName" text="Produto" prefWidth="200"/>
+                <TableColumn fx:id="colDescription" text="Descrição" prefWidth="220"/>
+                <TableColumn fx:id="colItems" text="Insumos" prefWidth="80"/>
+                <TableColumn fx:id="colActive" text="Ativo" prefWidth="70"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox styleClass="form-panel" minWidth="400" maxWidth="400">
+        <Label fx:id="formTitle" text="Novo produto" styleClass="section-title"/>
+        <Label text="NOME" styleClass="form-label"/>
+        <TextField fx:id="nameField"/>
+        <Label text="DESCRIÇÃO" styleClass="form-label"/>
+        <TextField fx:id="descriptionField"/>
+        <CheckBox fx:id="activeCheck" text="Produto ativo" selected="true"/>
+
+        <Label text="RECEITA (insumos por unidade produzida)" styleClass="form-label"/>
+        <HBox spacing="6">
+            <ComboBox fx:id="materialCombo" promptText="Insumo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <TextField fx:id="quantityField" promptText="Qtd." prefWidth="70"/>
+            <Button text="Adicionar" styleClass="secondary-button" onAction="#onAddItem"/>
+        </HBox>
+        <TableView fx:id="recipeTable" prefHeight="190">
+            <columns>
+                <TableColumn fx:id="colRecipeMaterial" text="Insumo" prefWidth="170"/>
+                <TableColumn fx:id="colRecipeQty" text="Qtd./un." prefWidth="90"/>
+                <TableColumn fx:id="colRecipeUnit" text="Unid." prefWidth="60"/>
+                <TableColumn fx:id="colRecipeRemove" text="" prefWidth="80"/>
+            </columns>
+            <placeholder><Label text="Adicione os insumos da receita." styleClass="placeholder"/></placeholder>
+        </TableView>
+
+        <HBox spacing="8">
+            <Button text="Salvar produto" styleClass="primary-button" onAction="#onSave" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Novo" styleClass="secondary-button" onAction="#onNew"/>
+        </HBox>
+    </VBox>
+</HBox>
