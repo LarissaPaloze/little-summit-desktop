@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="page" fx:controller="br.com.littlesummit.desktop.controller.MaterialsController">
+
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <Label text="Insumos" styleClass="page-title"/>
+        <TextField fx:id="searchField" promptText="Buscar insumo pelo nome..."/>
+        <TableView fx:id="materialsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colName" text="Nome" prefWidth="240"/>
+                <TableColumn fx:id="colUnit" text="Unidade" prefWidth="90"/>
+                <TableColumn fx:id="colCurrent" text="Atual" prefWidth="100"/>
+                <TableColumn fx:id="colMinimum" text="Mínimo" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Situação" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox styleClass="form-panel" minWidth="290" maxWidth="290">
+        <Label fx:id="formTitle" text="Novo insumo" styleClass="section-title"/>
+        <Label text="NOME" styleClass="form-label"/>
+        <TextField fx:id="nameField"/>
+        <Label text="UNIDADE (kg, L, un...)" styleClass="form-label"/>
+        <TextField fx:id="unitField"/>
+        <Label text="QUANTIDADE ATUAL" styleClass="form-label"/>
+        <TextField fx:id="currentField" text="0"/>
+        <Label fx:id="currentHint" text="Após o cadastro, altere o saldo em Movimentações." styleClass="card-label" wrapText="true" visible="false" managed="false"/>
+        <Label text="QUANTIDADE MÍNIMA" styleClass="form-label"/>
+        <TextField fx:id="minimumField" text="0"/>
+        <HBox spacing="8">
+            <Button text="Salvar" styleClass="primary-button" onAction="#onSave" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button text="Novo" styleClass="secondary-button" onAction="#onNew"/>
+        </HBox>
+    </VBox>
+</HBox>

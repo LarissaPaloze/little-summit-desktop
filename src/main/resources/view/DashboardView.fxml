@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="page" fx:controller="br.com.littlesummit.desktop.controller.DashboardController">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Dashboard" styleClass="page-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Atualizar" styleClass="secondary-button" onAction="#loadData"/>
+    </HBox>
+
+    <HBox spacing="16">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label fx:id="totalMaterialsLabel" text="-" styleClass="card-value"/>
+            <Label text="Insumos cadastrados" styleClass="card-label"/>
+        </VBox>
+        <VBox fx:id="lowStockCard" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label fx:id="lowStockLabel" text="-" styleClass="card-value"/>
+            <Label text="Insumos em estoque crítico" styleClass="card-label"/>
+        </VBox>
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <Label fx:id="productsLabel" text="-" styleClass="card-value"/>
+            <Label text="Produtos ativos" styleClass="card-label"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Alertas de estoque crítico" styleClass="section-title"/>
+    <TableView fx:id="lowStockTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName" text="Insumo" prefWidth="320"/>
+            <TableColumn fx:id="colUnit" text="Unidade" prefWidth="100"/>
+            <TableColumn fx:id="colCurrent" text="Estoque atual" prefWidth="140"/>
+            <TableColumn fx:id="colMinimum" text="Estoque mínimo" prefWidth="140"/>
+        </columns>
+        <placeholder><Label text="Nenhum insumo em estado crítico." styleClass="placeholder"/></placeholder>
+    </TableView>
+</VBox>
