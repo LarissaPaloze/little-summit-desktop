@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.littlesummit.desktop.controller.StockMovementsController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Movimentações de Estoque" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Formulário de registro de movimentação -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Insumo"/>
+            <ComboBox fx:id="materialCombo" promptText="Selecione o insumo..." maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="150">
+            <Label text="Tipo"/>
+            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="120">
+            <Label text="Quantidade"/>
+            <TextField fx:id="quantityField" promptText="Ex.: 50"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="200">
+            <Label text="Observação / Motivo"/>
+            <TextField fx:id="reasonField" promptText="Ex.: Compra fornecedor"/>
+        </VBox>
+
+        <VBox spacing="4" alignment="BOTTOM_LEFT">
+            <Label text=" "/>
+            <HBox spacing="8">
+                <Button fx:id="saveButton" text="Registrar" onAction="#onSave"/>
+                <Button text="Atualizar" onAction="#loadAll"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Tabela de movimentações -->
+    <TableView fx:id="movementsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate" text="Data / Hora" prefWidth="160"/>
+            <TableColumn fx:id="colType" text="Tipo" prefWidth="110"/>
+            <TableColumn fx:id="colMaterial" text="Insumo" prefWidth="220"/>
+            <TableColumn fx:id="colQuantity" text="Quantidade" prefWidth="120"/>
+            <TableColumn fx:id="colUser" text="Responsável" prefWidth="160"/>
+            <TableColumn fx:id="colReason" text="Observação" prefWidth="200"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>
