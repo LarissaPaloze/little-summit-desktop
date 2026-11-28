@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.littlesummit.desktop.controller.UsersController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gerenciamento de Usuários (ADM)" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Formulário de cadastro -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Nome Completo"/>
+            <TextField fx:id="nameField" promptText="Ex.: João Silva"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="160">
+            <Label text="Usuário (Login)"/>
+            <TextField fx:id="usernameField" promptText="Ex.: joao.silva"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="150">
+            <Label text="Senha"/>
+            <PasswordField fx:id="passwordField" promptText="Senha inicial"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="140">
+            <Label text="Perfil"/>
+            <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="4" alignment="BOTTOM_LEFT">
+            <Label text=" "/>
+            <HBox spacing="8">
+                <Button fx:id="saveButton" text="Cadastrar" onAction="#onSave"/>
+                <Button text="Atualizar" onAction="#loadUsers"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Tabela de usuários -->
+    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="colName" text="Nome" prefWidth="220"/>
+            <TableColumn fx:id="colUsername" text="Usuário" prefWidth="160"/>
+            <TableColumn fx:id="colRole" text="Perfil" prefWidth="130"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="110"/>
+            <TableColumn fx:id="colAction" text="Ação" prefWidth="150"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>
