@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="16" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.com.littlesummit.desktop.controller.ProductionController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Simulação e Ordem de Produção" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <!-- Formulário de seleção -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Produto"/>
+            <ComboBox fx:id="productCombo" promptText="Selecione o produto..." maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox spacing="4" prefWidth="140">
+            <Label text="Quantidade"/>
+            <TextField fx:id="quantityField" promptText="Ex.: 10"/>
+        </VBox>
+
+        <VBox spacing="4" alignment="BOTTOM_LEFT">
+            <Label text=" "/>
+            <HBox spacing="8">
+                <Button fx:id="simulateButton" text="Simular" onAction="#onSimulate"/>
+                <Button fx:id="produceButton" text="Confirmar Produção" onAction="#onProduce"/>
+                <Button text="Atualizar" onAction="#loadProducts"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Resultado da simulação -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Status da Simulação:" style="-fx-font-weight: bold;"/>
+        <Label fx:id="statusLabel" text="Aguardando simulação..."/>
+    </HBox>
+
+    <!-- Tabela de insumos necessários vs estoque atual -->
+    <TableView fx:id="simulationTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colMaterial" text="Insumo" prefWidth="240"/>
+            <TableColumn fx:id="colRequired" text="Necessário" prefWidth="130"/>
+            <TableColumn fx:id="colAvailable" text="Em Estoque" prefWidth="130"/>
+            <TableColumn fx:id="colStatus" text="Situação" prefWidth="140"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+        </columnResizePolicy>
+    </TableView>
+</VBox>
