@@ -11,11 +11,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
 
-/**
- * REFERÊNCIA / STUB — esta classe é do IGOR. Se o ApiClientService dele já estiver no
- * repositório, NÃO use este arquivo: apenas confira se ele tem os métodos usados pelas
- * minhas telas (getInstance, login, get, post, put, getName, getRole, isAdmin, logout).
- */
 public class ApiClientService {
 
     private static final ApiClientService INSTANCE = new ApiClientService();
@@ -66,7 +61,7 @@ public class ApiClientService {
     private JsonNode send(String method, String path, Object body) throws ApiException {
         try {
             HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(baseUrl + path))
-                    .timeout(Duration.ofSeconds(10))
+                    .timeout(Duration.ofSeconds(120))
                     .header("Content-Type", "application/json")
                     .header("Accept", "application/json");
             if (authHeader != null) b.header("Authorization", authHeader);

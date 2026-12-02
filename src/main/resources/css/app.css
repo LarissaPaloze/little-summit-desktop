@@ -196,6 +196,9 @@
     -fx-background-color: #678953;
     -fx-border-color: #678953;
 }
+.primary-button:disabled {
+    -fx-opacity: 0.55;
+}
 
 .secondary-button {
     -fx-background-color: #EDE7DA;
@@ -279,4 +282,146 @@
 }
 .table-row-cell.low-stock-row:selected {
     -fx-background-color: #F7C7C2;
+}
+
+/* ---------- Summit AI ---------- */
+.ai-status-badge {
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 20;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.ai-status-online {
+    -fx-background-color: #DCE9D3;
+    -fx-text-fill: #243327;
+}
+.ai-status-offline {
+    -fx-background-color: #FDE8E6;
+    -fx-text-fill: #9E2419;
+}
+.ai-status-checking {
+    -fx-background-color: #EDE7DA;
+    -fx-text-fill: #4E5E50;
+}
+
+.ai-offline-banner {
+    -fx-background-color: #FFF9F8;
+    -fx-border-color: #F3C6C0;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+.ai-offline-text {
+    -fx-text-fill: #9E2419;
+    -fx-font-size: 13px;
+}
+
+.ai-chip-button {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #DCD4C4;
+    -fx-text-fill: #2B3A2E;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+.ai-chip-button:hover {
+    -fx-background-color: #E6EFE0;
+    -fx-border-color: #7A9E65;
+}
+
+.ai-chat-scroll,
+.ai-chat-scroll:focused {
+    -fx-background-color: #FAF8F3;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #E7E1D4;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+}
+.ai-chat-scroll > .viewport {
+    -fx-background-color: #FAF8F3;
+    -fx-background-radius: 13;
+}
+.ai-chat-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+.ai-chat-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+.ai-chat-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #D5CEC0;
+    -fx-background-radius: 6;
+}
+.ai-chat-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #B8B0A0;
+}
+.ai-chat-scroll .scroll-bar:vertical .increment-button,
+.ai-chat-scroll .scroll-bar:vertical .decrement-button {
+    -fx-padding: 0;
+    -fx-opacity: 0;
+}
+.ai-chat-container {
+    -fx-padding: 18;
+    -fx-background-color: transparent;
+}
+
+.ai-bubble {
+    -fx-padding: 12 16 12 16;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(36, 51, 39, 0.05), 8, 0, 0, 2);
+}
+.ai-bubble-user {
+    -fx-background-color: #E6EFE0;
+    -fx-border-color: #C7D9BC;
+}
+.ai-bubble-assistant {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E7E1D4;
+}
+.ai-bubble-error {
+    -fx-background-color: #FFF9F8;
+    -fx-border-color: #F3C6C0;
+}
+.ai-bubble-sender {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #354738;
+}
+.ai-bubble-time {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7B877A;
+}
+.ai-bubble-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #232E25;
+}
+
+.text-area.ai-prompt-area,
+.text-area.ai-prompt-area:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-border-color: #DCD4C4;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 4 6 4 6;
+    -fx-text-fill: #232E25;
+    -fx-prompt-text-fill: #949C91;
+}
+.text-area.ai-prompt-area:focused {
+    -fx-border-color: #7A9E65;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(122, 158, 101, 0.22), 8, 0, 0, 0);
+}
+.text-area.ai-prompt-area .scroll-pane,
+.text-area.ai-prompt-area .scroll-pane .viewport,
+.text-area.ai-prompt-area .content,
+.text-area.ai-prompt-area:focused .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
 }

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="page" fx:controller="br.com.littlesummit.desktop.controller.AiController">
+
+    <!-- Cabeçalho -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="2">
+            <Label text="Summit AI" styleClass="page-title"/>
+            <Label text="Assistente inteligente de consulta de estoque, insumos e capacidade produtiva"
+                   styleClass="card-label"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusBadge" text="● Verificando status..." styleClass="ai-status-badge, ai-status-checking"/>
+        <Button text="Verificar status" styleClass="secondary-button" onAction="#checkStatus"/>
+        <Button text="Limpar chat" styleClass="secondary-button" onAction="#clearChat"/>
+    </HBox>
+
+    <!-- Banner exibido apenas quando o Ollama ainda não estiver ativo no servidor -->
+    <HBox fx:id="offlineBanner" alignment="CENTER_LEFT" spacing="10" styleClass="ai-offline-banner"
+          visible="false" managed="false">
+        <Label text="⚠ O serviço do Ollama não está ativo na Máquina 2 no momento. As demais telas do sistema continuam operando normalmente."
+               wrapText="true" HBox.hgrow="ALWAYS" styleClass="ai-offline-text"/>
+    </HBox>
+
+    <!-- Perguntas rápidas para facilitar demonstração e uso diário -->
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label text="Sugestões:" styleClass="form-label"/>
+        <Button text="Insumos críticos" styleClass="ai-chip-button" onAction="#onQuickCritical"/>
+        <Button text="O que repor primeiro?" styleClass="ai-chip-button" onAction="#onQuickRestock"/>
+        <Button text="Capacidade de produção" styleClass="ai-chip-button" onAction="#onQuickCapacity"/>
+        <Button text="Resumo geral do estoque" styleClass="ai-chip-button" onAction="#onQuickSummary"/>
+    </HBox>
+
+    <!-- Área de mensagens -->
+    <ScrollPane fx:id="chatScrollPane" fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="ai-chat-scroll">
+        <content>
+            <VBox fx:id="chatContainer" spacing="12" styleClass="ai-chat-container"/>
+        </content>
+    </ScrollPane>
+
+    <!-- Indicador de carregamento durante a geração da resposta -->
+    <HBox fx:id="typingBox" alignment="CENTER_LEFT" spacing="10" visible="false" managed="false">
+        <ProgressIndicator prefWidth="18" prefHeight="18"/>
+        <Label text="Summit AI está analisando os dados do estoque..." styleClass="card-label"/>
+    </HBox>
+
+    <!-- Barra de entrada -->
+    <VBox spacing="6" styleClass="form-panel">
+        <HBox spacing="12" alignment="BOTTOM_RIGHT">
+            <TextArea fx:id="promptArea"
+                      promptText="Digite sua pergunta sobre insumos, estoque ou produção... (Enter envia • Shift+Enter quebra linha)"
+                      prefRowCount="2"
+                      wrapText="true"
+                      HBox.hgrow="ALWAYS"
+                      onKeyPressed="#onPromptKeyPressed"
+                      styleClass="ai-prompt-area"/>
+            <Button fx:id="sendButton" text="Enviar" styleClass="primary-button" prefHeight="44" prefWidth="110"
+                    onAction="#onSend"/>
+        </HBox>
+        <HBox alignment="CENTER_RIGHT">
+            <Label fx:id="charCountLabel" text="0 / 2000" styleClass="card-label"/>
+        </HBox>
+    </VBox>
+</VBox>

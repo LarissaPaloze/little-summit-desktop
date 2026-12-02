@@ -18,7 +18,7 @@ public class MainController {
     @FXML private StackPane contentArea;
     @FXML private Label userNameLabel;
     @FXML private Label userRoleLabel;
-    @FXML private Button btnDashboard, btnMaterials, btnProducts, btnProduction, btnStock, btnHistory, btnUsers;
+    @FXML private Button btnDashboard, btnMaterials, btnProducts, btnProduction, btnStock, btnHistory, btnAi, btnUsers;
 
     private List<Button> menuButtons;
 
@@ -33,7 +33,7 @@ public class MainController {
         btnUsers.setVisible(admin);
         btnUsers.setManaged(admin);
 
-        menuButtons = List.of(btnDashboard, btnMaterials, btnProducts, btnProduction, btnStock, btnHistory, btnUsers);
+        menuButtons = List.of(btnDashboard, btnMaterials, btnProducts, btnProduction, btnStock, btnHistory, btnAi, btnUsers);
         openDashboard();
     }
 
@@ -43,6 +43,7 @@ public class MainController {
     @FXML private void openProduction() { navigate(btnProduction, "ProductionView"); }
     @FXML private void openStock()      { navigate(btnStock, "StockMovementsView"); }
     @FXML private void openHistory()    { navigate(btnHistory, "HistoryView"); }
+    @FXML private void openAi()         { navigate(btnAi, "AiView"); }
 
     @FXML
     private void openUsers() {

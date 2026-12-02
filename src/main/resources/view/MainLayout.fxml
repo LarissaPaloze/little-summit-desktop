@@ -12,13 +12,14 @@
             <Label fx:id="userRoleLabel" styleClass="user-role"/>
             <Region prefHeight="16"/>
 
-            <Button fx:id="btnDashboard" text="Dashboard"  styleClass="menu-button" maxWidth="Infinity" onAction="#openDashboard"/>
-            <Button fx:id="btnMaterials" text="Insumos"    styleClass="menu-button" maxWidth="Infinity" onAction="#openMaterials"/>
-            <Button fx:id="btnProducts"  text="Produtos"   styleClass="menu-button" maxWidth="Infinity" onAction="#openProducts"/>
-            <Button fx:id="btnProduction" text="Produção"  styleClass="menu-button" maxWidth="Infinity" onAction="#openProduction"/>
-            <Button fx:id="btnStock"     text="Movimentações" styleClass="menu-button" maxWidth="Infinity" onAction="#openStock"/>
-            <Button fx:id="btnHistory"   text="Histórico"  styleClass="menu-button" maxWidth="Infinity" onAction="#openHistory"/>
-            <Button fx:id="btnUsers"     text="Usuários"   styleClass="menu-button" maxWidth="Infinity" onAction="#openUsers"/>
+            <Button fx:id="btnDashboard"  text="Dashboard"     styleClass="menu-button" maxWidth="Infinity" onAction="#openDashboard"/>
+            <Button fx:id="btnMaterials"  text="Insumos"       styleClass="menu-button" maxWidth="Infinity" onAction="#openMaterials"/>
+            <Button fx:id="btnProducts"   text="Produtos"      styleClass="menu-button" maxWidth="Infinity" onAction="#openProducts"/>
+            <Button fx:id="btnProduction" text="Produção"      styleClass="menu-button" maxWidth="Infinity" onAction="#openProduction"/>
+            <Button fx:id="btnStock"      text="Movimentações" styleClass="menu-button" maxWidth="Infinity" onAction="#openStock"/>
+            <Button fx:id="btnHistory"    text="Histórico"     styleClass="menu-button" maxWidth="Infinity" onAction="#openHistory"/>
+            <Button fx:id="btnAi"         text="Summit AI"     styleClass="menu-button" maxWidth="Infinity" onAction="#openAi"/>
+            <Button fx:id="btnUsers"      text="Usuários"      styleClass="menu-button" maxWidth="Infinity" onAction="#openUsers"/>
 
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Sair" styleClass="menu-button, logout-button" maxWidth="Infinity" onAction="#onLogout"/>
